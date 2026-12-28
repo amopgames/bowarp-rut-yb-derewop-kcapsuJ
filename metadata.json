@@ -1,0 +1,6 @@
+{
+  "name": "Smart Pack",
+  "description": "Powered by TurboWarp Packager — generate shareable REST API URLs that compile Scratch projects into standalone HTML files on demand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
