@@ -1,0 +1,15 @@
+name = "smart-pack"
+compatibility_date = "2026-12-29"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+# Optional: Offload CPU-heavy @turbowarp/packager HTML compilation to a dedicated
+# Node.js Smart Pack server when running on Cloudflare's free-tier Worker limits.
+# Set this via Cloudflare Pages Dashboard -> Settings -> Environment variables.
+# [vars]
+# PACKAGER_UPSTREAM_URL = "https://packager.example.com"
+
+# Optional: Bind a Cloudflare KV namespace for persistent edge caching of compiled HTML.
+# [[kv_namespaces]]
+# binding = "SMART_PACK_CACHE"
+# id = "<your-kv-namespace-id>"
