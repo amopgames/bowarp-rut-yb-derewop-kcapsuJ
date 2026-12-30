@@ -13,6 +13,7 @@ import { Header, type AppView } from './components/Header';
 import { ProjectMetaPreview } from './components/ProjectMetaPreview';
 import { OptionsPanel } from './components/OptionsPanel';
 import { ApiUrlOutput, type RunResult } from './components/ApiUrlOutput';
+import { GitHubReleaseCard } from './components/GitHubReleaseCard';
 import { SavedLinksView } from './components/SavedLinksView';
 import { ApiDocsView } from './components/ApiDocsView';
 import { loadSavedLinks, saveLinksToStorage } from './utils/storage';
@@ -26,7 +27,7 @@ export default function App() {
   }, []);
 
   const [activeView, setActiveView] = useState<AppView>('generator');
-  const [projectInput, setProjectInput] = useState('104');
+  const [projectInput, setProjectInput] = useState('1374399929');
   const [options, setOptions] = useState<PackOptions>(DEFAULT_PACK_OPTIONS);
   const [urlStyle, setUrlStyle] = useState<UrlStyle>('path');
 
@@ -244,7 +245,7 @@ export default function App() {
                 Generate an HTML packaging API link for any Scratch project
               </h1>
               <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#525B6B]">
-                Powered by TurboWarp Packager. Paste a project ID or URL, tune player options, and get a reusable REST endpoint that compiles and returns a standalone HTML file on demand.
+                Powered by TurboWarp Packager. Publish large 29 MB+ Scratch projects to a permanent GitHub Release URL via GitHub Actions, or generate a direct REST API link for smaller projects.
               </p>
             </div>
 
@@ -273,7 +274,7 @@ export default function App() {
                         type="text"
                         value={projectInput}
                         onChange={(e) => setProjectInput(e.target.value)}
-                        placeholder="e.g. 104 or https://scratch.mit.edu/projects/60917032"
+                        placeholder="e.g. 1374399929 or https://scratch.mit.edu/projects/60917032"
                         aria-invalid={Boolean(inputError)}
                         aria-describedby={inputError ? 'project-input-error' : undefined}
                         className={`min-w-0 flex-1 rounded-md border bg-white px-3.5 py-2.5 text-sm font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 ${
@@ -342,8 +343,9 @@ export default function App() {
                 />
               </div>
 
-              {/* Right Column: Live API Link Output & Code Snippets */}
-              <div className="lg:col-span-6 lg:sticky lg:top-24">
+              {/* Right Column: GitHub Release Output, Live API Link & Code Snippets */}
+              <div className="lg:col-span-6 space-y-5">
+                <GitHubReleaseCard projectId={validProjectId} />
                 <ApiUrlOutput
                   projectId={validProjectId}
                   apiUrl={apiUrl}

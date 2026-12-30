@@ -1,0 +1,50 @@
+name: Package Scratch Project
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: Scratch project ID to compile
+        required: false
+        default: '1374399929'
+        type: string
+  schedule:
+    # Runs every Monday at 06:00 UTC (remove or adjust as needed)
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install @turbowarp/packager
+        run: npm install --no-save @turbowarp/packager
+
+      - name: Compile Scratch project to HTML
+        env:
+          PROJECT_ID: ${{ inputs.project_id || '1374399929' }}
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node pack.js
+
+      - name: Publish dist/game.html to latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest Build
+          make_latest: 'true'
+          body: |
+            Automated TurboWarp Packager HTML build for Scratch project `${{ inputs.project_id || '1374399929' }}`.
+
+            Direct download URL:
+            `https://github.com/${{ github.repository }}/releases/latest/download/game.html`
+          files: dist/game.html

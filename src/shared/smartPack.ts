@@ -370,7 +370,42 @@ export interface SavedLinkEntry {
   savedAt: string;
 }
 
+export const DEFAULT_GITHUB_ASSET = 'game.html';
+const GITHUB_SLUG_RE = /^[a-zA-Z0-9._-]+$/;
+
+export function sanitizeGitHubSegment(raw: string, placeholder: string): string {
+  const cleaned = raw.trim().replace(/[^a-zA-Z0-9._-]/g, '');
+  return cleaned && GITHUB_SLUG_RE.test(cleaned) ? cleaned : placeholder;
+}
+
+export function buildGitHubReleaseUrl(
+  owner: string,
+  repo: string,
+  assetName: string = DEFAULT_GITHUB_ASSET
+): string {
+  const safeOwner = sanitizeGitHubSegment(owner, '<OWNER>');
+  const safeRepo = sanitizeGitHubSegment(repo, '<REPO>');
+  const safeAsset = sanitizeGitHubSegment(assetName, DEFAULT_GITHUB_ASSET);
+  return `https://github.com/${safeOwner}/${safeRepo}/releases/latest/download/${safeAsset}`;
+}
+
+export function buildWorkflowDispatchCurl(
+  owner: string,
+  repo: string,
+  projectId: string
+): string {
+  const safeOwner = sanitizeGitHubSegment(owner, '<OWNER>');
+  const safeRepo = sanitizeGitHubSegment(repo, '<REPO>');
+  const safeProject = /^\d+$/.test(projectId.trim()) ? projectId.trim() : '1374399929';
+  return `curl -X POST \\\n  -H "Accept: application/vnd.github+json" \\\n  -H "Authorization: Bearer <GITHUB_TOKEN>" \\\n  https://api.github.com/repos/${safeOwner}/${safeRepo}/actions/workflows/pack.yml/dispatches \\\n  -d '{"ref":"main","inputs":{"project_id":"${safeProject}"}}'`;
+}
+
 export const SAMPLE_PROJECTS = [
+  {
+    id: '1374399929',
+    label: 'Shapewars DYNAMIC',
+    note: 'Large 29 MB+ project (GitHub Actions build)',
+  },
   {
     id: '104',
     label: 'Weekend',
@@ -385,10 +420,5 @@ export const SAMPLE_PROJECTS = [
     id: '10128407',
     label: 'Paper Minecraft',
     note: 'Large sandbox project',
-  },
-  {
-    id: '105500895',
-    label: 'Geometry Dash',
-    note: 'Fast-paced 60 FPS candidate',
   },
 ] as const;

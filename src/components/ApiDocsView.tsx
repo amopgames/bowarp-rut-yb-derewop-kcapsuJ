@@ -100,7 +100,7 @@ export function ApiDocsView({ baseUrl }: ApiDocsViewProps) {
           REST API Reference
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm text-[#525B6B]">
-          Every packaging endpoint accepts HTTP requests without API keys and returns a standalone, playable HTML document compiled by TurboWarp Packager.
+          Every packaging endpoint accepts HTTP requests without API keys and returns a standalone, playable HTML document compiled by TurboWarp Packager. For large projects (29 MB+ / 4,600+ blocks) that exceed serverless memory limits, use the included <code className="font-mono text-[#0F172A]">.github/workflows/pack.yml</code> workflow and <code className="font-mono text-[#0F172A]">pack.js</code> to publish directly to <code className="font-mono text-[#0F172A]">releases/latest/download/game.html</code>.
         </p>
       </div>
 

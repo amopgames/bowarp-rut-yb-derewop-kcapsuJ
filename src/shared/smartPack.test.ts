@@ -4,6 +4,8 @@ import {
   DEFAULT_PACK_OPTIONS,
   buildApiUrl,
   buildCodeSnippets,
+  buildGitHubReleaseUrl,
+  buildWorkflowDispatchCurl,
   countModifiedOptions,
   formatBytes,
   parsePackOptionsFromQuery,
@@ -115,4 +117,25 @@ test('formatBytes and buildCodeSnippets format consistently', () => {
   assert.match(snippets.javascript, /fetch\("https:\/\/smartpack\.example\.com/);
   assert.match(snippets.python, /requests\.get/);
   assert.doesNotMatch(snippets.iframe, /download=1/);
+});
+
+test('buildGitHubReleaseUrl builds valid GitHub release URLs and sanitizes segments', () => {
+  assert.equal(
+    buildGitHubReleaseUrl('', ''),
+    'https://github.com/<OWNER>/<REPO>/releases/latest/download/game.html'
+  );
+  assert.equal(
+    buildGitHubReleaseUrl('Amos11Scratch', 'smart-pack'),
+    'https://github.com/Amos11Scratch/smart-pack/releases/latest/download/game.html'
+  );
+  assert.equal(
+    buildGitHubReleaseUrl('owner/bad', 'repo?bad'),
+    'https://github.com/ownerbad/repobad/releases/latest/download/game.html'
+  );
+});
+
+test('buildWorkflowDispatchCurl targets pack.yml workflow with project_id', () => {
+  const cmd = buildWorkflowDispatchCurl('Amos11Scratch', 'smart-pack', '1374399929');
+  assert.match(cmd, /repos\/Amos11Scratch\/smart-pack\/actions\/workflows\/pack\.yml\/dispatches/);
+  assert.match(cmd, /"project_id":"1374399929"/);
 });
