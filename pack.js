@@ -47,11 +47,15 @@ async function fetchProjectBytes(projectId, token) {
 }
 
 async function loadTurboWarpPackager() {
+  const require = createRequire(import.meta.url);
+  if (process.env.PACKAGER_MODULE_PATH) {
+    const mod = require(path.resolve(process.env.PACKAGER_MODULE_PATH));
+    return mod?.Packager ? mod : mod?.default;
+  }
   try {
     const mod = await import('@turbowarp/packager');
     return mod?.Packager ? mod : mod?.default;
   } catch {
-    const require = createRequire(import.meta.url);
     return require('@turbowarp/packager');
   }
 }

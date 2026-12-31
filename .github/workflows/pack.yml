@@ -28,11 +28,15 @@ jobs:
           node-version: '20'
 
       - name: Install @turbowarp/packager
-        run: npm install --no-save @turbowarp/packager
+        run: |
+          mkdir -p /tmp/tw-packager
+          echo '{"name":"tw-packager-runner","private":true}' > /tmp/tw-packager/package.json
+          npm --prefix /tmp/tw-packager install --no-save --no-package-lock @turbowarp/packager@3.14.0
 
       - name: Compile Scratch project to HTML
         env:
           PROJECT_ID: ${{ inputs.project_id || '1374399929' }}
+          PACKAGER_MODULE_PATH: /tmp/tw-packager/node_modules/@turbowarp/packager/dist/packager.js
           NODE_OPTIONS: --max-old-space-size=4096
         run: node pack.js
 
