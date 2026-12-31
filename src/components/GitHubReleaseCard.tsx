@@ -7,6 +7,8 @@ import {
 
 const GH_OWNER_KEY = 'smart_pack_gh_owner_v1';
 const GH_REPO_KEY = 'smart_pack_gh_repo_v1';
+const DEFAULT_GH_OWNER = 'amopgames';
+const DEFAULT_GH_REPO = 'bowarp-rut-yb-derewop-kcapsuJ';
 
 interface GitHubReleaseCardProps {
   projectId: string | null;
@@ -15,16 +17,16 @@ interface GitHubReleaseCardProps {
 export function GitHubReleaseCard({ projectId }: GitHubReleaseCardProps) {
   const [owner, setOwner] = useState(() => {
     try {
-      return window.localStorage.getItem(GH_OWNER_KEY) || '';
+      return window.localStorage.getItem(GH_OWNER_KEY) || DEFAULT_GH_OWNER;
     } catch {
-      return '';
+      return DEFAULT_GH_OWNER;
     }
   });
   const [repo, setRepo] = useState(() => {
     try {
-      return window.localStorage.getItem(GH_REPO_KEY) || '';
+      return window.localStorage.getItem(GH_REPO_KEY) || DEFAULT_GH_REPO;
     } catch {
-      return '';
+      return DEFAULT_GH_REPO;
     }
   });
   const [copiedUrl, setCopiedUrl] = useState(false);
